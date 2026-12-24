@@ -12,8 +12,8 @@ const gallery = [
 
 const accounts = {
   groom: [
-    { rel: "신랑", name: "황승현", bank: "국민은행", number: "123456-78-901234" },
-    { rel: "아버지", name: "황진구", bank: "신한은행", number: "110-123-456789" },
+    { rel: "신랑", name: "송현준", bank: "국민은행", number: "123456-78-901234" },
+    { rel: "아버지", name: "송진구", bank: "신한은행", number: "110-123-456789" },
     { rel: "어머니", name: "민복실", bank: "농협은행", number: "302-1234-5678-91" },
   ],
   bride: [
@@ -49,11 +49,11 @@ function renderDday() {
   const diff = Math.round((weddingDay - viewDay) / 86400000);
   const el = document.getElementById("dday");
   if (diff > 0) {
-    el.innerHTML = `앞으로 <strong>${diff}일</strong> 남았어요`;
+    el.innerHTML = `<span class="dday-text">앞으로 <strong>${diff}일</strong> 남았어요</span>`;
   } else if (diff === 0) {
-    el.innerHTML = `<strong>오늘</strong>이 예식일입니다`;
+    el.innerHTML = `<span class="dday-text"><strong>오늘</strong>이 예식일입니다</span>`;
   } else {
-    el.innerHTML = `예식일로부터 <strong>${Math.abs(diff)}일</strong>이 지났어요`;
+    el.innerHTML = `<span class="dday-text">예식일로부터 <strong>${Math.abs(diff)}일</strong>이 지났어요</span>`;
   }
 }
 

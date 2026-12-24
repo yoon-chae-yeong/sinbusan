@@ -190,7 +190,8 @@ img {
 
 .gallery-hero img {
   width: 100%;
-  height: 520px;
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
 }
 
@@ -258,13 +259,90 @@ img {
 }
 
 .dday {
+  position: relative;
+  display: inline-block;
   margin: 22px 0 0;
   font-size: 14px;
   line-height: 28px;
 }
 
+.dday-text {
+  position: relative;
+  display: inline-block;
+  color: rgba(25, 25, 25, 0.62);
+  animation: dday-twinkle 1.8s ease-in-out infinite;
+}
+
 .dday strong {
-  color: rgba(25, 25, 25, 0.7);
+  color: #1a1a1a;
+  font-weight: 700;
+  text-shadow: 0 0 0 rgba(40, 40, 40, 0);
+  animation: dday-glow 1.8s ease-in-out infinite;
+}
+
+.dday::before,
+.dday::after {
+  content: "✦";
+  position: absolute;
+  color: #3a3a3a;
+  font-size: 11px;
+  line-height: 1;
+  animation: dday-sparkle 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.dday::before {
+  top: -4px;
+  left: -14px;
+}
+
+.dday::after {
+  right: -14px;
+  bottom: 0;
+  animation-delay: 0.75s;
+}
+
+@keyframes dday-twinkle {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dday-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 0 rgba(40, 40, 40, 0);
+    filter: brightness(1);
+  }
+  50% {
+    text-shadow: 0 0 8px rgba(40, 40, 40, 0.35), 0 0 16px rgba(255, 255, 255, 0.9);
+    filter: brightness(1.15);
+  }
+}
+
+@keyframes dday-sparkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dday-text,
+  .dday strong,
+  .dday::before,
+  .dday::after {
+    animation: none;
+  }
 }
 
 .location .ko-title {
@@ -289,15 +367,14 @@ img {
 .map-wrap {
   display: block;
   margin: 24px 0 0;
-  height: 192px;
   overflow: hidden;
   background: #ddd;
 }
 
 .map-wrap img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 .map-actions {
@@ -416,14 +493,25 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 28%;
+}
+
+.closing::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 58%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0));
+  pointer-events: none;
 }
 
 .closing-copy {
   position: absolute;
   inset: auto 32px 48px;
+  z-index: 1;
   color: #fff;
   text-align: center;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
 }
 
 .closing-title {
